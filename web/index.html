@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#080b19">
+  <meta name="description" content="霓虹空翼是一款支持手机触屏和键盘操作的街机飞行射击游戏。">
+  <title>霓虹空翼 | NEON AIR WING</title>
+  <link rel="icon" href="./icon.png">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./"><img src="./icon.png" alt="" width="40" height="40"><span>霓虹空翼<small>NEON AIR WING</small></span></a>
+      <button class="utility" id="sound" type="button" aria-pressed="false">音效 <span>关</span></button>
+    </header>
+
+    <main class="dashboard">
+      <section class="cabinet" aria-label="游戏区">
+        <div class="hud">
+          <div><small>得分</small><strong id="score">000000</strong></div>
+          <div><small>波次</small><strong id="wave">01</strong></div>
+          <div><small>护盾</small><strong id="shield" class="pips" aria-label="3 / 3"><i></i><i></i><i></i></strong></div>
+          <button class="utility pause" id="pause" type="button" disabled>暂停</button>
+        </div>
+        <div class="stage" id="stage">
+          <canvas id="field" width="640" height="640" aria-label="飞行射击战场"></canvas>
+          <div class="overlay" id="overlay">
+            <div class="intro">
+              <p class="eyebrow" id="overlay-label">街机飞行射击</p>
+              <h1 id="overlay-title">霓虹空翼</h1>
+              <p class="intro-note" id="overlay-note">穿越火线，守住护盾，挑战最高分。</p>
+              <button class="primary" id="action" type="button">开始飞行 <span aria-hidden="true">→</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="stage-footer">
+          <span><span class="status-dot"></span><span id="status" role="status">等待起飞</span></span>
+          <span>拖动移动 · 自动射击</span>
+        </div>
+      </section>
+
+      <aside class="sidebar" aria-label="飞行记录与操作指南">
+        <section class="card record">
+          <p class="eyebrow">FLIGHT RECORD</p>
+          <h2>最高分</h2>
+          <output id="best">000000</output>
+          <p class="muted">保存于当前浏览器</p>
+        </section>
+        <section class="card guide">
+          <p class="eyebrow">FLIGHT CONTROLS</p>
+          <h2>操作指南</h2>
+          <dl>
+            <div><dt>触屏 / 鼠标</dt><dd>按住并拖动战机</dd></div>
+            <div><dt>键盘</dt><dd><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> 或方向键</dd></div>
+            <div><dt>暂停 / 继续</dt><dd><kbd>P</kbd> 或 <kbd>Esc</kbd></dd></div>
+          </dl>
+        </section>
+        <section class="brief">
+          <span class="brief-icon" aria-hidden="true">✦</span>
+          <p>每波敌军都会加强。击落敌机、躲避弹幕，尽可能飞得更远。</p>
+        </section>
+      </aside>
+    </main>
+    <footer class="footer">NEON AIR WING <span>原创街机飞行游戏</span></footer>
+  </div>
+</body>
+</html>
